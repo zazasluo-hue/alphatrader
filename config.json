@@ -1,0 +1,74 @@
+{
+  "fusion": {
+    "mode": "weighted",
+    "weighted_threshold": 0.6,
+    "conflict_risk_multiplier": 0.5,
+    "false_consensus_threshold": 0.3,
+    "strategies": {
+      "supertrend": { "weight": 0.40 },
+      "vwap_deviation": { "weight": 0.35 },
+      "relative_momentum": { "weight": 0.25 }
+    }
+  },
+  "regime": {
+    "enabled": true,
+    "update_interval_days": 5,
+    "min_samples_per_regime": 10,
+    "weights": {
+      "strong_trend": {
+        "supertrend": 0.55,
+        "vwap_deviation": 0.20,
+        "relative_momentum": 0.25
+      },
+      "weak_trend": {
+        "supertrend": 0.25,
+        "vwap_deviation": 0.50,
+        "relative_momentum": 0.25
+      },
+      "high_volatility": {
+        "supertrend": 0.40,
+        "vwap_deviation": 0.15,
+        "relative_momentum": 0.45
+      },
+      "breakout": {
+        "supertrend": 0.45,
+        "vwap_deviation": 0.20,
+        "relative_momentum": 0.35
+      },
+      "unknown": {
+        "supertrend": 0.40,
+        "vwap_deviation": 0.35,
+        "relative_momentum": 0.25
+      }
+    }
+  },
+  "trading": {
+    "symbols": ["SPY", "QQQ", "AAPL", "MSFT", "NVDA", "GOOGL", "AMZN", "META", "TSLA", "AVGO", "JPM", "GS", "BAC", "V", "MA", "UNH", "JNJ", "LLY", "PFE", "XOM", "CVX", "CAT", "DE", "HD", "WMT", "COST", "DIS", "NFLX", "AMD", "CRM"],
+    "max_open_positions": 3,
+    "max_position_pct": 0.20,
+    "risk_per_trade_pct": 0.005,
+    "daily_loss_limit_pct": 0.02,
+    "daily_loss_count_limit": 3,
+    "loss_reset_on_win": true,
+    "min_cash_pct": 0.25,
+    "cool_down_minutes": 10,
+    "supertrend_period": 10,
+    "supertrend_multiplier": 3,
+    "vwap_deviation_threshold": 0.02,
+    "vwap_trend_filter": true,
+    "momentum_period": 20,
+    "momentum_min_threshold": 0.005,
+    "paper_trading": true
+  },
+  "risk": {
+    "max_drawdown_pct": 0.15,
+    "consecutive_losses_stop": 3,
+    "stop_loss_atr_multiplier": 1.5,
+    "trailing_stop_pct": 0.015
+  },
+  "alpaca": {
+    "api_key": "",
+    "secret_key": "",
+    "paper": true
+  }
+}
