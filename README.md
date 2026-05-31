@@ -1,6 +1,3 @@
-复制以下全部内容粘贴进记事本，另存为UTF-8，然后关闭。
-
-```markdown
 # AlphaTrader v3.0 — 多策略量化交易系统
 
 A production-ready algorithmic trading system built on Alpaca Markets, featuring a triple-alpha signal fusion engine with dynamic risk management.
@@ -8,21 +5,18 @@ A production-ready algorithmic trading system built on Alpaca Markets, featuring
 ---
 
 ## 系统架构
-
-```
 三角 Alpha 框架
 ├── SuperTrend        趋势跟踪策略 (权重 0.40)
 ├── VWAP Deviation    均值回归策略 (权重 0.35)
 └── Relative Momentum 相对强弱策略 (权重 0.25)
-         ↓
-   Fusion Engine      动态权重融合
-         ↓
-   Regime Detector    市场状态识别
-         ↓
-   Risk Manager       多层风控系统
-         ↓
-   Execution Layer    Alpaca 实盘/模拟盘执行
-```
+↓
+Fusion Engine      动态权重融合
+↓
+Regime Detector    市场状态识别
+↓
+Risk Manager       多层风控系统
+↓
+Execution Layer    Alpaca 实盘/模拟盘执行
 
 ---
 
@@ -52,56 +46,21 @@ A production-ready algorithmic trading system built on Alpaca Markets, featuring
 
 ### 1. 安装依赖
 
-```bash
-pip install -r requirements.txt
-```
+    pip install -r requirements.txt
 
 ### 2. 配置 API Key
 
 复制 `.env.example` 为 `.env` 并填入你的 Alpaca API Key：
 
-```bash
-cp .env.example .env
-```
-
-```
-ALPACA_API_KEY=your_api_key_here
-ALPACA_SECRET_KEY=your_secret_key_here
-ALPACA_PAPER=true
-```
+    ALPACA_API_KEY=your_api_key_here
+    ALPACA_SECRET_KEY=your_secret_key_here
+    ALPACA_PAPER=true
 
 ### 3. 启动系统
 
-```bash
-# 启动交易系统
-python main.py
-
-# 启动监控面板
-python -m streamlit run dashboard.py
-
-# 或使用控制台（推荐）
-python console.py
-```
-
----
-
-## 文件结构
-
-```
-├── main.py               # 主程序入口
-├── config.json           # 系统参数配置
-├── data_layer.py         # 数据获取层
-├── risk_layer.py         # 风控层
-├── event_layer.py        # 策略信号层
-├── regime_detector.py    # 市场状态识别
-├── fusion_engine.py      # 信号融合引擎
-├── execution_tx.py       # 交易执行层
-├── earnings_filter.py    # 财报日过滤
-├── dashboard.py          # 监控面板
-├── logger.py             # 日志系统
-├── console.py            # 控制台
-└── logs/                 # 每日日志目录
-```
+    python main.py
+    python -m streamlit run dashboard.py
+    python console.py
 
 ---
 
@@ -133,6 +92,3 @@ python console.py
 ## License
 
 MIT
-```
-
-保存后告诉我，我们就可以上传GitHub了。
